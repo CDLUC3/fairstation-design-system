@@ -1,0 +1,50 @@
+@use "sass:color";
+@use "sass:map";
+
+// Brand palette from Figma Homepage (provisional names until client provides official ones).
+// Prefer $brand-* in new work; rename aliases here when official names arrive.
+$brand-teal: #1f4e63;
+$brand-olive: #4f6b3c;
+$brand-sand: #c4bda1;
+$brand-cyan: #36c0c9;
+
+// Lookup for motif variants (quarter-rounds, etc.). Keys are the provisional names.
+$brand-colors: (
+  "teal": $brand-teal,
+  "olive": $brand-olive,
+  "sand": $brand-sand,
+  "cyan": $brand-cyan,
+);
+
+@function brand-color($name) {
+  @if not map.has-key($brand-colors, $name) {
+    @error "Unknown brand color `#{$name}`. Expected one of: #{map.keys($brand-colors)}.";
+  }
+
+  @return map.get($brand-colors, $name);
+}
+
+// Solid tint equivalent of rgba($color, $opacity) on white — useful when opacity stacking is awkward.
+@function brand-on-white($color, $opacity) {
+  @return color.mix($color, #ffffff, $opacity * 100%);
+}
+
+// Role tokens — what components should consume.
+$color-bg: #ffffff;
+$color-surface: #ffffff;
+$color-panel: #f6f6f6; // Figma Rectangle 20 / 27 fills
+$color-panel-sand-light: #e5e3d8; // Shared Practices background
+$color-text: #000000;
+$color-text-muted: #5c5c5c;
+$color-border: #d8d8d8;
+$color-on-dark: #ffffff;
+$color-overlay: rgba(0, 0, 0, 0.29);
+
+$color-brand-primary: $brand-teal;
+$color-brand-accent: $brand-olive;
+$color-brand-warm: $brand-sand;
+$color-brand-highlight: $brand-cyan;
+
+// Back-compat aliases used by existing partials.
+$color-accent: $color-brand-primary;
+$color-muted: $color-text-muted;

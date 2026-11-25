@@ -1,0 +1,47 @@
+@use "colors";
+@use "spacing";
+
+// In-copy links (not nav, pills, or icon buttons).
+$link-underline: 2px;
+$link-underline-hover: 3px;
+
+@mixin text-link {
+  color: colors.$color-accent;
+  text-decoration: underline;
+  text-decoration-thickness: $link-underline;
+  text-underline-offset: 0.15em;
+  transition:
+    color spacing.$transition-time ease,
+    text-decoration-thickness spacing.$transition-time ease;
+}
+
+@mixin text-link-hover {
+  color: colors.$brand-teal;
+  text-decoration: underline;
+  text-decoration-thickness: $link-underline-hover;
+}
+
+// Framed controls (section-nav cards, linked logo cells): no underline.
+// Extra 1px ring is a box-shadow so the content box (and logos) stay put.
+$framed-lift: 0.2rem;
+
+@mixin framed-rest {
+  transform: translateY(0);
+  box-shadow: none;
+  transition:
+    transform spacing.$transition-time ease,
+    box-shadow spacing.$transition-time ease,
+    background-color spacing.$transition-time ease;
+}
+
+@mixin framed-hover {
+  text-decoration: none;
+  transform: translateY(-#{$framed-lift});
+  box-shadow:
+    0 0.35rem 0.85rem rgba(0, 0, 0, 0.12),
+    0 0 0 1px var(--framed-ring, #{colors.$brand-teal});
+}
+
+@mixin framed-hover-static {
+  transform: none;
+}

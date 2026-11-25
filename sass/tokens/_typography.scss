@@ -1,0 +1,81 @@
+@use "sass:math";
+
+// Self-hosted Source Sans 3 — static instances (not the VF).
+// Figma uses named instances (Regular / SemiBold / Bold); discrete faces
+// match those masters instead of interpolating wght on the variable font.
+// Files live in theme static/fonts/source-sans-3/.
+//
+// Rendering: body also sets antialiased / grayscale font-smoothing
+// (_base.scss) so macOS browsers don’t look heavier than Figma at the
+// same weight.
+//
+// Scale: Figma sizes × (17/16) so body lands at 17px (Figma body is 16px).
+// Fractional px after scaling are rounded to the nearest whole.
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/SourceSans3-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/SourceSans3-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/SourceSans3-Bold.woff2") format("woff2");
+}
+
+$font-family-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+$font-default: $font-family-sans;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Type scale — Figma × 17/16 (body 16→17), rounded to whole px.
+$font-size-body: 1.0625rem; // 17px (16 × 17/16)
+$font-size-nav: $font-size-body; // match body
+$font-size-button: 1.0625rem; // 17px — shared with pill CTAs
+$font-size-card-title: 2rem; // 32px (30 × 17/16 = 31.875 → 32)
+$font-size-blog-title: 1.625rem; // 26px (24 × 17/16 = 25.5 → 26)
+$font-size-subhead: 2.6875rem; // 43px (40 × 17/16 = 42.5 → 43)
+$font-size-section: 3.1875rem; // 51px (48 × 17/16 = 51)
+$font-size-page-title: $font-size-section; // 51px (Figma page title: 48px)
+$font-size-section-mobile: 2.125rem; // 34px (32 × 17/16 = 34)
+$font-size-hero: 5.3125rem; // 85px (80 × 17/16 = 85)
+$font-size-hero-mobile: $font-size-subhead; // 43px — Figma Homepage Mobile 40 × 17/16
+$font-size-cta-label: 2.125rem; // 34px (32 × 17/16 = 34)
+$font-size-email: 1.625rem; // 26px (24 × 17/16 = 25.5 → 26)
+$font-size-blog-meta: 1.625rem; // 26px (24 × 17/16 = 25.5 → 26)
+$font-size-article-h3: 1.3125rem; // 21px (20 × 17/16 = 21.25 → 21)
+
+$line-height-nav: 1;
+$line-height-body: 1.42; // 142%
+$line-height-hero: math.div(74, 80); // keep Figma ratio
+$line-height-hero-mobile: math.div(44, 40); // Homepage Mobile hero title
+$line-height-page-title: math.div(72, 48);
+$line-height-intro-title: math.div(54, 48);
+$line-height-section: math.div(72, 48);
+$line-height-section-mobile: math.div(36, 32);
+$line-height-subhead: math.div(72, 40);
+// Mobile/tablet: keep wrapped subheads as tight as section titles (Figma 32/36).
+$line-height-subhead-mobile: $line-height-section-mobile;
+$line-height-card-title: math.div(36, 30);
+$line-height-blog-title: 1.2;
+$line-height-blog-meta: 1.4;
+
+$letter-spacing-tight: -0.01em; // -1%
+$letter-spacing-none: 0;

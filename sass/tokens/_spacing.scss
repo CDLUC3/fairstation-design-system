@@ -1,0 +1,26 @@
+$section-gap: 2rem;
+$transition-time: 0.2s;
+
+$block-stack-gap: 5rem;
+$block-stack-gap-mobile: 3rem;
+
+// H1 to the next thing on interior landings: section-nav pills on About,
+// or the first content block on pages without subnav (People, Blog index).
+$page-title-follow-gap: 3.75rem;
+$page-title-follow-gap-mobile: 1.5rem;
+
+// Shared height for pill CTAs and blog “Read more” icon circles.
+$control-height-cta: 2.44375rem; // 2.3rem × 17/16
+
+// Body/lead copy to a Learn more pill (Shared Practices, intro-band).
+$copy-cta-gap: 1.5rem;
+
+// Section column gaps can diverge from the page grid gutter ($grid-gutter).
+// Prefer a multiplier of $grid-gutter so they stay in proportion if the grid changes.
+// Shared Practices stacked items: Figma is one page gutter (40px) between rows.
+$gap-scale-shared-practices: 1;
+$shared-practices-col-max: 440px;
+
+// Vertical rhythm for the shared 3× quarter-round motif (intro / SP / blog-band).
+// Matches the corrected first instance under the intro copy.
+$motif-quarters-space: 4.75rem;

@@ -1,0 +1,17 @@
+{
+  "name": "@fairstation/design-system",
+  "version": "0.1.0",
+  "description": "Shared FAIRStation styles, Sass tokens, fonts and brand assets",
+  "license": "MIT",
+  "style": "./css/fairstation.css",
+  "exports": {
+    ".": "./css/fairstation.css",
+    "./css": "./css/fairstation.css",
+    "./tokens": { "sass": "./sass/tokens/_index.scss" },
+    "./assets/brand/*": "./assets/brand/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "files": ["css", "fonts", "sass", "assets/brand", "DESIGN.md", "design-system", "examples"],
+  "scripts": { "build": "sass --no-source-map sass/fairstation.scss css/fairstation.css" },
+  "devDependencies": { "sass": "1.93.2" }
+}

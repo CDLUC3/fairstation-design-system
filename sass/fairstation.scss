@@ -1,0 +1,114 @@
+@use "sass:meta";
+@use "tokens" as t;
+
+:root {
+  --fs-primary: #{t.$color-brand-primary};
+  --fs-accent: #{t.$color-brand-accent};
+  --fs-warm: #{t.$color-brand-warm};
+  --fs-highlight: #{t.$color-brand-highlight};
+  --fs-text: #{t.$color-text};
+  --fs-muted: #{t.$color-text-muted};
+  --fs-surface: #{t.$color-surface};
+  --fs-panel: #{t.$color-panel};
+  --fs-border: #{t.$color-border};
+  --fs-on-dark: #{t.$color-on-dark};
+  --fs-font: #{meta.inspect(t.$font-family-sans)};
+  --fs-body-size: #{t.$font-size-body};
+  --fs-section-gap: #{t.$section-gap};
+  --fs-radius: #{t.$radius-out-sm};
+}
+
+.fs-theme {
+  font: #{t.$font-weight-regular} var(--fs-body-size)/1.6 var(--fs-font);
+  color: var(--fs-text);
+  background: var(--fs-surface);
+}
+
+.fs-section-title {
+  font: #{t.$font-weight-bold} #{t.$font-size-section}/#{t.$line-height-section} var(--fs-font);
+  letter-spacing: t.$letter-spacing-tight;
+}
+
+.fs-interior { @include t.interior-band; }
+.fs-inset { @include t.inset-band; }
+.fs-grid { @include t.content-grid; }
+
+@media (max-width: 719px) {
+  .fs-section-title {
+    font-size: t.$font-size-section-mobile;
+    line-height: t.$line-height-section-mobile;
+  }
+
+  .fs-grid {
+    grid-template-columns: repeat(t.$grid-count-mobile, minmax(0, 1fr));
+    padding-inline: t.$page-inline-gutter;
+  }
+}
+
+.fs-link {
+  @include t.text-link;
+  color: var(--fs-primary);
+}
+
+.fs-link:hover, .fs-link:focus {
+  @include t.text-link-hover;
+  color: var(--fs-primary);
+}
+
+.fs-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 8.34rem;
+  min-height: t.$control-height-cta;
+  padding: 0 1.38rem;
+  border: 2px solid var(--fs-accent);
+  border-radius: t.$radius-pill-lg;
+  background: var(--fs-surface);
+  color: var(--fs-text);
+  font: #{t.$font-weight-bold} #{t.$font-size-button}/1.2 var(--fs-font);
+  letter-spacing: t.$letter-spacing-tight;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color t.$transition-time, color t.$transition-time;
+}
+
+.fs-cta:hover, .fs-cta:focus {
+  color: var(--fs-on-dark);
+  background: var(--fs-accent);
+}
+
+.fs-cta:focus-visible, .fs-link:focus-visible {
+  outline: 2px solid var(--fs-primary);
+  outline-offset: 2px;
+}
+
+.fs-callout {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--fs-warm);
+  color: var(--fs-text);
+  border-radius: var(--fs-radius);
+  font: #{t.$font-weight-semibold} var(--fs-body-size)/#{t.$line-height-body} var(--fs-font);
+}
+
+.fs-callout p { margin: 0; }
+
+.fs-motif {
+  display: flex;
+  justify-content: center;
+  gap: 1.15rem;
+  margin-block: t.$motif-quarters-space;
+  color: var(--fs-primary);
+}
+
+.fs-motif > span {
+  @include t.motif-quarter-round(3.5rem);
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-link, .fs-cta { transition: none; }
+}
