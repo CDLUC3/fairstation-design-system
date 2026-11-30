@@ -5,7 +5,6 @@ description: >-
   Identify navigation within running text.
 status: discoverable
 sources:
-  - sass/fairstation.scss
   - css/fairstation.css
 examples:
   - examples/index.html

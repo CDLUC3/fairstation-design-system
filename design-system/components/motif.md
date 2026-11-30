@@ -5,7 +5,6 @@ description: >-
   Separate editorial sections with the three-part FAIRStation motif.
 status: discoverable
 sources:
-  - sass/fairstation.scss
   - css/fairstation.css
 examples:
   - examples/index.html

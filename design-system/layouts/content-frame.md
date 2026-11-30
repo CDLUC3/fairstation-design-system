@@ -5,7 +5,6 @@ description: >-
   Align page content to the website’s responsive grid or centered reading bands.
 status: discoverable
 sources:
-  - sass/fairstation.scss
   - css/fairstation.css
 examples:
   - examples/index.html

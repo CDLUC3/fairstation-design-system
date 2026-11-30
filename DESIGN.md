@@ -4,9 +4,7 @@ Apply `.fs-theme` to the document body or a project region to establish the ligh
 
 ## Foundations
 
-The [stylesheet entry point](sass/fairstation.scss) defines the public CSS custom properties. Teal (`--fs-primary`) identifies text links, olive (`--fs-accent`) identifies pill actions, sand (`--fs-warm`) fills callouts, and cyan (`--fs-highlight`) supplies a decorative accent. Surface, panel, border, text, muted text and on-dark roles are available for other project UI. When overriding a token on a region, check contrast for both resting and focused controls.
-
-The [Sass token module](sass/tokens/_index.scss) forwards color, type, spacing, radius, link and layout definitions from the website. With Dart Sass’s Node package importer, load it with `@use "pkg:@fairstation/design-system/tokens" as fs;`. It emits font-face rules with paths relative to the resulting CSS file. Place the supplied fonts at `../fonts/source-sans-3/` relative to that file or configure your asset pipeline to resolve them.
+The [stylesheet entry point](css/fairstation.css) defines the public CSS custom properties. Teal (`--fs-primary`) identifies text links, olive (`--fs-accent`) identifies pill actions, sand (`--fs-warm`) fills callouts, and cyan (`--fs-highlight`) supplies a decorative accent. Surface, panel, border, text, muted text and on-dark roles are available for other project UI. When overriding a token on a region, check contrast for both resting and focused controls.
 
 ## Public catalogue
 

@@ -5,7 +5,6 @@ description: >-
   Give a prominent action or destination an olive pill outline.
 status: discoverable
 sources:
-  - sass/fairstation.scss
   - css/fairstation.css
 examples:
   - examples/index.html

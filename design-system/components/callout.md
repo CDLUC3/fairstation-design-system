@@ -5,7 +5,6 @@ description: >-
   Emphasize a short note or quotation on a sand panel.
 status: discoverable
 sources:
-  - sass/fairstation.scss
   - css/fairstation.css
 examples:
   - examples/index.html
